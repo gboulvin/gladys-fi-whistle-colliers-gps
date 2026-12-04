@@ -3,79 +3,154 @@
   "type": "device",
   "name": "Fi / Whistle (colliers GPS)",
   "description": {
-    "en": "Colliers GPS pour chiens",
-    "fr": "Intégration Fi / Whistle (colliers GPS) pour Gladys Assistant.",
-    "de": "Fi / Whistle (colliers GPS)-Integration für Gladys Assistant.",
-    "es": "Integración de Fi / Whistle (colliers GPS) para Gladys Assistant."
+    "en": "GPS collar location and battery for your dogs (Fi / Whistle)",
+    "fr": "Position GPS et batterie du collier de vos chiens (Fi / Whistle)",
+    "de": "GPS-Standort und Akku des Halsbands deiner Hunde (Fi / Whistle)",
+    "es": "Ubicación GPS y batería del collar de tus perros (Fi / Whistle)"
   },
   "version": "1.0.0",
   "docker_image": "ghcr.io/gboulvin/gladys-fi-whistle-colliers-gps:1.0.0",
   "gladys_version": ">=5.1.0",
   "cover_image": "https://raw.githubusercontent.com/gboulvin/gladys-fi-whistle-colliers-gps/main/cover.png",
   "categories": ["appliances"],
-  "transports": ["local", "cloud"],
+  "transports": ["cloud"],
   "config_schema": [
     {
       "key": "intro",
       "type": "section",
-      "label": { "en": "Getting started", "fr": "Pour commencer" },
-      "description": {
-        "en": "The demo weather station reads real data from the free Open-Meteo API: pick the coordinates to observe. No account, no API key.",
-        "fr": "La station météo de démonstration lit de vraies données via l'API gratuite Open-Meteo : choisissez les coordonnées à observer. Pas de compte, pas de clé d'API."
+      "label": {
+        "en": "Whistle / Fi account",
+        "fr": "Compte Whistle / Fi",
+        "de": "Whistle- / Fi-Konto",
+        "es": "Cuenta Whistle / Fi"
       },
-      "links": [
-        {
-          "url": "https://open-meteo.com/en/docs",
-          "label": { "en": "Open-Meteo documentation", "fr": "Documentation Open-Meteo" }
-        }
-      ]
+      "description": {
+        "en": "Sign in with the account of the Whistle app. The collars are read from the Whistle cloud; the home position lets Gladys tell whether a dog is at home.",
+        "fr": "Connectez-vous avec le compte de l'appli Whistle. Les colliers sont lus depuis le cloud Whistle ; la position du domicile permet de savoir si un chien est à la maison.",
+        "de": "Melde dich mit dem Konto der Whistle-App an. Die Halsbänder werden aus der Whistle-Cloud gelesen; mit der Heimposition erkennt Gladys, ob ein Hund zu Hause ist.",
+        "es": "Inicia sesión con la cuenta de la app Whistle. Los collares se leen de la nube de Whistle; la posición del hogar permite saber si un perro está en casa."
+      }
     },
     {
-      "key": "latitude",
-      "type": "number",
-      "label": { "en": "Latitude", "fr": "Latitude" },
-      "description": {
-        "en": "Latitude used for the demo weather sensor.",
-        "fr": "Latitude utilisée par le capteur météo de démonstration."
+      "key": "email",
+      "type": "string",
+      "label": {
+        "en": "E-mail",
+        "fr": "E-mail",
+        "de": "E-Mail",
+        "es": "Correo electrónico"
       },
-      "placeholder": { "en": "e.g. 48.8566", "fr": "ex. 48.8566" },
-      "required": true,
-      "default": 48.8566,
+      "placeholder": {
+        "en": "you@example.com",
+        "fr": "vous@exemple.fr",
+        "de": "du@beispiel.de",
+        "es": "tu@ejemplo.es"
+      },
+      "required": true
+    },
+    {
+      "key": "password",
+      "type": "secret",
+      "label": {
+        "en": "Password",
+        "fr": "Mot de passe",
+        "de": "Passwort",
+        "es": "Contraseña"
+      },
+      "required": true
+    },
+    {
+      "key": "home_latitude",
+      "type": "number",
+      "label": {
+        "en": "Home latitude",
+        "fr": "Latitude du domicile",
+        "de": "Breitengrad des Zuhauses",
+        "es": "Latitud del hogar"
+      },
+      "placeholder": {
+        "en": "e.g. 48.8566",
+        "fr": "ex. 48.8566",
+        "de": "z. B. 48.8566",
+        "es": "p. ej. 48.8566"
+      },
+      "required": false,
       "min": -90,
       "max": 90
     },
     {
-      "key": "longitude",
+      "key": "home_longitude",
       "type": "number",
-      "label": { "en": "Longitude", "fr": "Longitude" },
-      "description": {
-        "en": "Longitude used for the demo weather sensor.",
-        "fr": "Longitude utilisée par le capteur météo de démonstration."
+      "label": {
+        "en": "Home longitude",
+        "fr": "Longitude du domicile",
+        "de": "Längengrad des Zuhauses",
+        "es": "Longitud del hogar"
       },
-      "placeholder": { "en": "e.g. 2.3522", "fr": "ex. 2.3522" },
-      "required": true,
-      "default": 2.3522,
+      "placeholder": {
+        "en": "e.g. 2.3522",
+        "fr": "ex. 2.3522",
+        "de": "z. B. 2.3522",
+        "es": "p. ej. 2.3522"
+      },
+      "required": false,
       "min": -180,
       "max": 180
     },
     {
-      "key": "unit",
-      "type": "select",
-      "label": { "en": "Temperature unit", "fr": "Unité de température" },
+      "key": "home_radius",
+      "type": "number",
+      "label": {
+        "en": "Home radius (m)",
+        "fr": "Rayon du domicile (m)",
+        "de": "Radius des Zuhauses (m)",
+        "es": "Radio del hogar (m)"
+      },
+      "description": {
+        "en": "A dog closer than this to home counts as at home.",
+        "fr": "Un chien plus proche que cette distance du domicile est considéré à la maison.",
+        "de": "Ein Hund, der näher als dieser Wert am Zuhause ist, gilt als zu Hause.",
+        "es": "Un perro más cerca que esta distancia del hogar se considera en casa."
+      },
       "required": false,
-      "default": "celsius",
-      "options": [
-        { "value": "celsius", "label": { "en": "Celsius", "fr": "Celsius" } },
-        { "value": "fahrenheit", "label": { "en": "Fahrenheit", "fr": "Fahrenheit" } }
-      ]
+      "default": 100,
+      "min": 10,
+      "max": 5000
+    },
+    {
+      "key": "battery_alert",
+      "type": "number",
+      "label": {
+        "en": "Low battery threshold (%)",
+        "fr": "Seuil de batterie faible (%)",
+        "de": "Schwelle für schwachen Akku (%)",
+        "es": "Umbral de batería baja (%)"
+      },
+      "description": {
+        "en": "The battery_low trigger fires when the collar falls to this level.",
+        "fr": "Le déclencheur « batterie faible » part quand le collier descend à ce niveau.",
+        "de": "Der Auslöser „Akku schwach“ feuert, wenn das Halsband diesen Wert erreicht.",
+        "es": "El disparador «batería baja» se activa cuando el collar baja a este nivel."
+      },
+      "required": false,
+      "default": 20,
+      "min": 1,
+      "max": 99
     },
     {
       "key": "poll_frequency",
       "type": "number",
-      "label": { "en": "Refresh interval (s)", "fr": "Intervalle de rafraîchissement (s)" },
+      "label": {
+        "en": "Refresh interval (s)",
+        "fr": "Intervalle de rafraîchissement (s)",
+        "de": "Aktualisierungsintervall (s)",
+        "es": "Intervalo de actualización (s)"
+      },
       "description": {
-        "en": "How often sensors are polled, in seconds (one minute minimum).",
-        "fr": "Fréquence d'interrogation des capteurs, en secondes (une minute minimum)."
+        "en": "How often the Whistle cloud is read, in seconds (one minute minimum).",
+        "fr": "Fréquence de lecture du cloud Whistle, en secondes (une minute minimum).",
+        "de": "Wie oft die Whistle-Cloud gelesen wird, in Sekunden (mindestens eine Minute).",
+        "es": "Con qué frecuencia se lee la nube de Whistle, en segundos (mínimo un minuto)."
       },
       "required": false,
       "default": 300,
@@ -85,95 +160,257 @@
   ],
   "actions": [
     {
-      "key": "test_weather",
-      "label": { "en": "Test the weather provider", "fr": "Tester le fournisseur météo" },
+      "key": "test_login",
+      "label": {
+        "en": "Test the connection",
+        "fr": "Tester la connexion",
+        "de": "Verbindung testen",
+        "es": "Probar la conexión"
+      },
       "timeout_seconds": 30
-    },
-    {
-      "key": "identify",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "fields": [
-        {
-          "key": "device",
-          "type": "select",
-          "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
-          "required": true
-        }
-      ]
     }
   ],
   "scene_triggers": [
     {
-      "key": "motion_detected",
-      "label": { "en": "Motion detected", "fr": "Mouvement détecté" },
+      "key": "dog_left_home",
+      "label": {
+        "en": "Dog left home",
+        "fr": "Chien sorti de la maison",
+        "de": "Hund hat das Zuhause verlassen",
+        "es": "Perro salió de casa"
+      },
       "description": {
-        "en": "A demo motion sensor saw a person or an animal move.",
-        "fr": "Un détecteur de démonstration a vu bouger une personne ou un animal."
+        "en": "A dog moved farther than the home radius.",
+        "fr": "Un chien s'est éloigné au-delà du rayon du domicile.",
+        "de": "Ein Hund hat sich über den Heimradius hinaus entfernt.",
+        "es": "Un perro se alejó más allá del radio del hogar."
       },
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Sensor", "fr": "Détecteur" }
-        },
-        {
-          "key": "target",
-          "type": "multi_select",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" },
-          "options": [
-            { "value": "person", "label": { "en": "Person", "fr": "Personne" } },
-            { "value": "animal", "label": { "en": "Animal", "fr": "Animal" } }
-          ]
+          "label": {
+            "en": "Dog",
+            "fr": "Chien",
+            "de": "Hund",
+            "es": "Perro"
+          }
         }
       ],
       "variables": [
         {
-          "key": "target",
+          "key": "dog_name",
           "type": "string",
-          "label": { "en": "What moved", "fr": "Ce qui a bougé" }
+          "label": {
+            "en": "Dog name",
+            "fr": "Nom du chien",
+            "de": "Name des Hundes",
+            "es": "Nombre del perro"
+          }
+        }
+      ]
+    },
+    {
+      "key": "dog_arrived_home",
+      "label": {
+        "en": "Dog back home",
+        "fr": "Chien rentré à la maison",
+        "de": "Hund ist zu Hause",
+        "es": "Perro llegó a casa"
+      },
+      "description": {
+        "en": "A dog came back within the home radius.",
+        "fr": "Un chien est revenu dans le rayon du domicile.",
+        "de": "Ein Hund ist in den Heimradius zurückgekehrt.",
+        "es": "Un perro volvió dentro del radio del hogar."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Dog",
+            "fr": "Chien",
+            "de": "Hund",
+            "es": "Perro"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "dog_name",
+          "type": "string",
+          "label": {
+            "en": "Dog name",
+            "fr": "Nom du chien",
+            "de": "Name des Hundes",
+            "es": "Nombre del perro"
+          }
+        }
+      ]
+    },
+    {
+      "key": "battery_low",
+      "label": {
+        "en": "Collar battery low",
+        "fr": "Batterie du collier faible",
+        "de": "Halsband-Akku schwach",
+        "es": "Batería del collar baja"
+      },
+      "description": {
+        "en": "A collar battery fell to the low threshold.",
+        "fr": "La batterie d'un collier a atteint le seuil faible.",
+        "de": "Der Akku eines Halsbands hat die Schwelle erreicht.",
+        "es": "La batería de un collar llegó al umbral bajo."
+      },
+      "fields": [
+        {
+          "key": "device",
+          "type": "select",
+          "source": "devices",
+          "label": {
+            "en": "Dog",
+            "fr": "Chien",
+            "de": "Hund",
+            "es": "Perro"
+          }
+        }
+      ],
+      "variables": [
+        {
+          "key": "dog_name",
+          "type": "string",
+          "label": {
+            "en": "Dog name",
+            "fr": "Nom du chien",
+            "de": "Name des Hundes",
+            "es": "Nombre del perro"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Akku (%)",
+            "es": "Batería (%)"
+          }
         }
       ]
     }
   ],
   "scene_actions": [
     {
-      "key": "identify_device",
-      "label": { "en": "Identify a device", "fr": "Identifier un appareil" },
-      "description": {
-        "en": "Make a device signal itself (the demo light blinks).",
-        "fr": "Fait se signaler un appareil (la lampe de démonstration clignote)."
+      "key": "refresh_locations",
+      "label": {
+        "en": "Refresh the dogs now",
+        "fr": "Actualiser les chiens maintenant",
+        "de": "Hunde jetzt aktualisieren",
+        "es": "Actualizar los perros ahora"
       },
-      "timeout_seconds": 15,
+      "description": {
+        "en": "Read the Whistle cloud right away.",
+        "fr": "Lit le cloud Whistle immédiatement.",
+        "de": "Liest die Whistle-Cloud sofort.",
+        "es": "Lee la nube de Whistle de inmediato."
+      },
+      "timeout_seconds": 30,
+      "outputs": [
+        {
+          "key": "dogs",
+          "type": "number",
+          "label": {
+            "en": "Dogs found",
+            "fr": "Chiens trouvés",
+            "de": "Gefundene Hunde",
+            "es": "Perros encontrados"
+          }
+        }
+      ]
+    },
+    {
+      "key": "check_dog",
+      "label": {
+        "en": "Check a dog",
+        "fr": "Vérifier un chien",
+        "de": "Einen Hund prüfen",
+        "es": "Comprobar un perro"
+      },
+      "description": {
+        "en": "Read a dog's presence, battery and distance from home.",
+        "fr": "Lit la présence, la batterie et la distance au domicile d'un chien.",
+        "de": "Liest Anwesenheit, Akku und Entfernung eines Hundes vom Zuhause.",
+        "es": "Lee la presencia, la batería y la distancia al hogar de un perro."
+      },
+      "timeout_seconds": 30,
       "fields": [
         {
           "key": "device",
           "type": "select",
           "source": "devices",
-          "label": { "en": "Device", "fr": "Appareil" },
+          "label": {
+            "en": "Dog",
+            "fr": "Chien",
+            "de": "Hund",
+            "es": "Perro"
+          },
           "required": true
         }
       ],
       "outputs": [
         {
-          "key": "signalled",
+          "key": "at_home",
           "type": "boolean",
-          "label": { "en": "Device signalled", "fr": "Appareil signalé" }
+          "label": {
+            "en": "At home",
+            "fr": "À la maison",
+            "de": "Zuhause",
+            "es": "En casa"
+          }
+        },
+        {
+          "key": "battery",
+          "type": "number",
+          "label": {
+            "en": "Battery (%)",
+            "fr": "Batterie (%)",
+            "de": "Akku (%)",
+            "es": "Batería (%)"
+          }
+        },
+        {
+          "key": "distance",
+          "type": "number",
+          "label": {
+            "en": "Distance from home (m)",
+            "fr": "Distance au domicile (m)",
+            "de": "Entfernung vom Zuhause (m)",
+            "es": "Distancia al hogar (m)"
+          }
         }
       ]
     }
   ],
   "widgets": [
     {
-      "key": "demo_status",
-      "label": { "en": "Demo status", "fr": "État de la démo" },
-      "description": {
-        "en": "Live temperature and plug power, plug connection and observed location.",
-        "fr": "Température et puissance en direct, connexion de la prise, position observée."
+      "key": "dogs_status",
+      "label": {
+        "en": "Dogs",
+        "fr": "Chiens",
+        "de": "Hunde",
+        "es": "Perros"
       },
-      "icon": "activity",
-      "action_timeout_seconds": 15
+      "description": {
+        "en": "Where your dogs are and their collar battery.",
+        "fr": "Où sont vos chiens et la batterie de leur collier.",
+        "de": "Wo deine Hunde sind und der Akku ihrer Halsbänder.",
+        "es": "Dónde están tus perros y la batería de sus collares."
+      },
+      "icon": "map-pin",
+      "action_timeout_seconds": 30
     }
   ]
 }

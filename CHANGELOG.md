@@ -13,5 +13,16 @@ the notes of the version's GitHub Release.
 ### Added
 
 - First version of the Fi / Whistle (colliers GPS) integration, created from the Gladys JavaScript template.
+- One device per dog read from the Whistle cloud: collar battery, presence at home (from the home position and radius) and GPS position.
+- Scene triggers `dog_left_home`, `dog_arrived_home` and `battery_low`; scene actions `refresh_locations` and `check_dog`; dashboard widget `dogs_status`.
+- "Test the connection" action, and manifest texts and documentation in English, French, German and Spanish.
+
+### Changed
+
+- `@gladysassistant/integration-sdk` checked: already at the latest version (0.16.1).
+
+### Removed
+
+- The template demonstration devices, the Open-Meteo weather example, and their manifest entries, tests and documentation.
 
 [Unreleased]: https://github.com/gboulvin/gladys-fi-whistle-colliers-gps/commits/main

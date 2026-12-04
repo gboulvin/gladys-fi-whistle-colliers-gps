@@ -1,8 +1,8 @@
 # Fi / Whistle (colliers GPS)
 
-Colliers GPS pour chiens
+GPS collar location and battery for your dogs (Fi / Whistle).
 
-_Intégration Fi / Whistle (colliers GPS) pour Gladys Assistant._
+_Cloud integration: one device per dog, with presence, battery and GPS position._
 
 An external integration for [Gladys Assistant](https://gladysassistant.com), built with the official SDK [`@gladysassistant/integration-sdk`](https://github.com/GladysAssistant/integration-sdk-js) (`^0.16.1`), from the [official JavaScript template](https://github.com/GladysAssistant/integration-template-js).
 
