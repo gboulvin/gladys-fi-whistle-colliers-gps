@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 534" width="800" height="534">
+  <rect width="800" height="534" fill="#0f2f3a"/>
+  <circle cx="610" cy="200" r="190" fill="#14505f"/>
+  <circle cx="610" cy="200" r="130" fill="none" stroke="#2fc4b2" stroke-width="3" stroke-dasharray="10 10"/>
+  <circle cx="610" cy="200" r="70" fill="none" stroke="#2fc4b2" stroke-width="3"/>
+  <!-- map pin -->
+  <path d="M610 120c-33 0-58 25-58 56 0 42 58 100 58 100s58-58 58-100c0-31-25-56-58-56z" fill="#ff7a3d"/>
+  <!-- paw in the pin -->
+  <g fill="#fff">
+    <ellipse cx="610" cy="188" rx="17" ry="14"/>
+    <ellipse cx="582" cy="168" rx="7" ry="9"/>
+    <ellipse cx="598" cy="156" rx="7" ry="9"/>
+    <ellipse cx="622" cy="156" rx="7" ry="9"/>
+    <ellipse cx="638" cy="168" rx="7" ry="9"/>
+  </g>
+  <text x="60" y="330" font-family="Helvetica, Arial, sans-serif" font-size="84" font-weight="700" fill="#ffffff">Fi / Whistle</text>
+  <text x="60" y="395" font-family="Helvetica, Arial, sans-serif" font-size="42" fill="#2fc4b2">colliers GPS</text>
+  <text x="60" y="470" font-family="Helvetica, Arial, sans-serif" font-size="26" fill="#bcd6dc">Gladys Assistant</text>
+</svg>

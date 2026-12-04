@@ -1,41 +1,35 @@
 // -----------------------------------------------------------------------------
-// Scene actions (SDK v0.14+, Gladys 5.1+).
-//
-// A scene action is an OPERATION a scene author places in a scene, with
-// parameters and a result: "identify this device", "take a snapshot", "clean
-// these rooms". Each one is declared in the manifest `scene_actions` field
-// (key, label, `fields` in the config_schema grammar, scalar `outputs`) and
-// handled here, keyed by that same `key`; index.js registers every entry with
-// `gladys.onSceneAction(key, ...)`.
-//
-// Scene TRIGGERS are the other direction ("this happened"): they are fired by
-// the device that observes the event, see src/devices/motionSensor.js.
-//
-// The rules that matter:
-//   - `fields` arrive RESOLVED: scene variables substituted, defaults applied,
-//     validated by the core; a `"source": "devices"` field is the chosen
-//     device external_id;
-//   - resolve an object of the declared `outputs` (scalars only), readable by
-//     the following actions of the scene, or `undefined` for none. Keys not
-//     declared in the manifest are dropped by the core;
-//   - throwing fails THIS action only: the scene logs it and continues. A
-//     scene action is never a condition: return an output and let the scene
-//     author gate on it;
-//   - never fire a scene event as a consequence of a received action: a scene
-//     bound to that event would loop through the integration.
+// Scene actions (manifest `scene_actions`). `fields` arrive resolved; the
+// handler returns the declared scalar `outputs`. Throwing fails this action
+// only. Never fire a scene event as a consequence of an action: a scene bound
+// to that event would loop through the integration.
 // -----------------------------------------------------------------------------
 
 import { createLogger } from '@gladysassistant/integration-sdk';
-import { signalDevice } from './devices/index.js';
+import { deviceExternalId } from './devices/dog.js';
 
 const logger = createLogger({ name: 'scenes' });
 
 export const SCENE_ACTIONS = {
-  // The ack is awaited under the action's `timeout_seconds` (15 s in the
-  // manifest), counted from the moment the scene reaches the action.
-  async identify_device(gladys, { fields, config }) {
-    logger.info(`Scene action identify_device <- ${fields.device}`);
-    const signalled = await signalDevice(gladys, fields.device, config);
-    return { signalled };
+  // Read the Whistle cloud now instead of waiting for the next poll.
+  async refresh_locations(gladys, { tracker, config }) {
+    logger.info('Scene action refresh_locations');
+    const pets = await tracker.refresh(gladys, config);
+    return { dogs: pets.length };
+  },
+
+  // Read the status of one dog, for the following actions of the scene.
+  async check_dog(gladys, { fields, tracker, config }) {
+    logger.info(`Scene action check_dog <- ${fields.device}`);
+    const pets = await tracker.refresh(gladys, config);
+    const pet = pets.find((candidate) => deviceExternalId(gladys, candidate.id) === fields.device);
+    if (!pet) {
+      throw new Error(`Unknown dog: ${fields.device}`);
+    }
+    return {
+      at_home: pet.atHome === true,
+      battery: pet.battery ?? 0,
+      distance: pet.distance ?? 0,
+    };
   },
 };
